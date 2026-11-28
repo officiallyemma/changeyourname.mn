@@ -22,6 +22,10 @@
     -webkit-font-smoothing: antialiased;
 }
 
+md-checkbox {
+    --md-sys-color-primary: #454544 !important;
+}
+
 /* Material Design 3 CSS Variables */
 :root {
     --md-sys-color-primary: rgb(39 39 39);
@@ -1027,6 +1031,7 @@ amp-img {
 .section-header-buttons {
     display: flex;
     gap: 12px;
+
 }
 
 body {

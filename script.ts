@@ -227,14 +227,14 @@ document.addEventListener('DOMContentLoaded', (): void => {
             let delta = performance.now() - lastTime
             lastTime = performance.now();
 
-            if (delta > (1000 / 10)) {
-                console.log('dropped frame delta: ' + delta + '/100 @ ' + Date.now())
+            // if (delta > (1000 / 10)) {
+            //     console.log('dropped frame delta: ' + delta + '/100 @ ' + Date.now())
 
-            }
+            // }
 
             // console.log(elapsed)
             // if (elapsed < .5) {
-            let progress1 = Math.min((Math.max(0, elapsed + 1500)) / duration, 1);
+            let progress1 = Math.min((Math.max(0, elapsed + 1000)) / duration, 1);
             let progress2 = Math.min((Math.max(0, (elapsed * .75) + 250)) / duration, 1);
             // Apply easing
             // const easedProgress = easeInOut(progress);
@@ -257,7 +257,7 @@ document.addEventListener('DOMContentLoaded', (): void => {
                 document.body.classList.remove('loading');
             }
 
-            thirdText?.setAttribute('letter-spacing', `${(easeInOut(progress2 - .25)) * .15}em`);
+            thirdText?.setAttribute('letter-spacing', `${Math.pow(easeInOut(progress2 - .1), 2) * .15}em`);
 
 
 
