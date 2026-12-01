@@ -254,6 +254,7 @@ document.addEventListener('DOMContentLoaded', (): void => {
 
             if (firstTime && skylineLoaded) {
                 firstTime = false;
+                (document.querySelector('.header-card svg') as HTMLElement).style.opacity = '1';
                 document.body.classList.remove('loading');
             }
 
