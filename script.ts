@@ -20,6 +20,16 @@ declare const __BUILD_DATE__: string;
 
 new Image().src = 'images/bg.webp'; // preload background image
 new Image().src = 'images/skyline.svg'
+
+async function getCounter() {
+    let counterValue = await (await fetch("https://form-generator.changeyourname.mn/counter")).text();
+    let val = counterValue?.length >= 100 ? NaN : counterValue ?? NaN;
+    let txt = (document.querySelector('.court-form-counter') as HTMLElement).innerHTML;
+    (document.querySelector('.court-form-counter') as HTMLElement).innerHTML = txt.replace('XXX', val.toString())
+}
+
+getCounter();
+
 // Type definitions
 // interface Annotation {
 //     id: string;
