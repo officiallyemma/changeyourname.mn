@@ -23,9 +23,9 @@ new Image().src = 'images/skyline.svg'
 
 async function getCounter() {
     let counterValue = await (await fetch("https://form-generator.changeyourname.mn/counter")).text();
-    let val = counterValue?.length >= 100 ? NaN : counterValue ?? NaN;
+    let val = counterValue?.length >= 100 ? -1 : counterValue ?? -1;
     let txt = (document.querySelector('.court-form-counter') as HTMLElement).innerHTML;
-    (document.querySelector('.court-form-counter') as HTMLElement).innerHTML = txt.replace('XXX', val.toString())
+    (document.querySelector('.court-form-counter') as HTMLElement).innerHTML = txt.replace('XXX', val.toString()).replace('YYY', Math.round(val / 3).toString());
 }
 
 getCounter();
@@ -864,7 +864,7 @@ function loadConfettiLibrary(): Promise<void> {
 
     confettiLoadingPromise = new Promise((resolve, reject): void => {
         const script = document.createElement('script');
-        script.src = 'https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js';
+        script.src = '/confetti.browser.min.js';
         script.onload = (): void => {
             confettiLoaded = true;
             resolve();
