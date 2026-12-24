@@ -106,7 +106,28 @@ document.addEventListener('DOMContentLoaded', (): void => {
     (document.querySelector('.bg') as HTMLElement).style.backgroundPositionY = `${Math.random() * 100 * 100}%`
 
     document.fonts.ready.then((): void => {
+        setTimeout(() => {
+            localStorage.setItem('showDonatePieChart', 'true');
+        }, 30 * 60 * 1000); // 30 minutes on page
 
+
+        if (localStorage.getItem('lastVisit')) {
+            const lastVisit = new Date(localStorage.getItem('lastVisit') as string);
+            const now = new Date();
+            const timeDiff = now.getTime() - lastVisit.getTime();
+            // const minutesDiff = timeDiff / (1000 * 60);
+
+            if (timeDiff > (24 * 60 * 60 * 1000)) { // more than 24 hours
+                localStorage.setItem('showDonatePieChart', 'true');
+            }
+        }
+
+        localStorage.setItem('lastVisit', new Date().toISOString());
+
+
+        if (localStorage.getItem('showDonatePieChart')) {
+            (document.querySelector('.donate-pie-chart-container') as HTMLElement).style.display = 'flex'
+        }
 
         document.querySelectorAll('[umami-track-vis]').forEach((el: Element): void => {
 
@@ -1369,5 +1390,17 @@ document.querySelector('.undo-anti-consent-btn')?.addEventListener('click', () =
 })
 
 
+// Function to check if the user has scrolled to the bottom of the page
+function isScrolledToBottom(): boolean {
+    const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+    const windowHeight = window.innerHeight;
+    const documentHeight = document.documentElement.scrollHeight;
 
+    return (scrollTop + windowHeight) >= (documentHeight - 100); // 100px threshold
+}
 
+window.addEventListener('scroll', () => {
+    if (isScrolledToBottom()) {
+        localStorage.setItem('showDonatePieChart', 'true');
+    }
+})

@@ -2259,7 +2259,82 @@ div.options .option:hover {
     text-align: center;
 }
 
-
+/* pros and cons */
 ul.formgenerator-procon {
     list-style-type: none;
+}
+
+
+.donate-pie-chart-container {
+    position: absolute;
+    width: 15%;
+    /* height: 150px; */
+    /* background-color: black; */
+    right: 0;
+}
+
+.donate-pie-chart {
+    position: absolute;
+    background-color: red;
+    bottom: 15px;
+    left: 70px;
+    height: 100px;
+    width: 100px;
+    border-radius: 50%;
+    background: conic-gradient(#ffffff 0% 1%,
+            #000000 1% 100%);
+    user-select: none;
+    opacity: .5;
+}
+
+.donate-pie-chart p.inner {
+    position: relative;
+    top: 50%;
+    color: white;
+    font-weight: 900;
+}
+
+.donate-pie-chart-container p.title {
+    position: absolute;
+    /* background-color: red; */
+    bottom: 115px;
+    width: 100px;
+    left: 70px;
+
+}
+
+
+/* we use this container to snap to the rightmost of the main container layout */
+.statistics-container {
+    position: absolute;
+    width: 15%;
+    /* height: 150px; */
+    /* background-color: black; */
+    right: 0;
+}
+
+/* then we use this div to house the stats */
+.statistics {
+    position: absolute;
+    background-color: red;
+    bottom: 5px;
+    height: 150px;
+    width: 150px;
+    border-radius: 50%;
+}
+
+/* @media screen and (max-width: 900px) {
+
+    .statistics-container,
+    .donate-pie-chart-container {
+        display: none;
+    }
+} */
+
+@media screen and (max-width: 800px) {
+
+    .statistics-container,
+    .donate-pie-chart-container {
+        display: none;
+    }
 }
