@@ -1850,7 +1850,7 @@ a.more-confetti {
     /* background-attachment: local; */
     /* background-size: 100px; */
     scroll-behavior: none;
-    background-repeat: repeat;
+    background-repeat: round;
     background-position-y: 0%;
 
 
@@ -2331,10 +2331,25 @@ ul.formgenerator-procon {
     }
 } */
 
+@media screen and (max-width: 1000px) {
+
+    .statistics-container,
+    .donate-pie-chart-container {
+        /* display: none !important; */
+        right: -50px;
+
+    }
+
+    .donate-pie-chart-container p.title {
+        width: 100%;
+        right: 25px;
+    }
+}
+
 @media screen and (max-width: 800px) {
 
     .statistics-container,
     .donate-pie-chart-container {
-        display: none;
+        display: none !important;
     }
 }

@@ -103,7 +103,7 @@ document.addEventListener('DOMContentLoaded', (): void => {
         });
 
 
-    (document.querySelector('.bg') as HTMLElement).style.backgroundPositionY = `${Math.random() * 100 * 100}%`
+    (document.querySelector('.bg') as HTMLElement).style.backgroundPositionY = `${Math.random() * 100 * 75}%`
 
     document.fonts.ready.then((): void => {
         setTimeout(() => {
