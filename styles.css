@@ -1851,7 +1851,7 @@ a.more-confetti {
     /* background-attachment: local; */
     /* background-size: 100px; */
     scroll-behavior: none;
-    background-repeat: round;
+    background-repeat: repeat;
     background-position-y: 0%;
 
 
@@ -2301,7 +2301,7 @@ ul.formgenerator-procon {
     bottom: 115px;
     width: 100px;
     /* left: 70px; */
-
+    font-weight: 900;
 }
 
 

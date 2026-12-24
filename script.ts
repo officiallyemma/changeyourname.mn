@@ -126,6 +126,9 @@ document.addEventListener('DOMContentLoaded', (): void => {
 
 
         if (localStorage.getItem('showDonatePieChart')) {
+            let copy = ['Donation Goal:', 'Fundraiser:', '2027 Server Fees', 'Help keep the lights on?', 'Support this project:', 'Support this site:'];
+            (document.querySelector('.donate-pie-chart-container p.title') as HTMLElement).textContent = copy[Math.floor(Math.random() * copy.length)];
+
             (document.querySelector('.donate-pie-chart-container') as HTMLElement).style.display = 'flex'
         }
 
