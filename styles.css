@@ -2270,14 +2270,14 @@ ul.formgenerator-procon {
     width: 15%;
     /* height: 150px; */
     /* background-color: black; */
-    right: 0;
+    right: -70px;
 }
 
 .donate-pie-chart {
     position: absolute;
     background-color: red;
     bottom: 15px;
-    left: 70px;
+    /* left: 70px; */
     height: 100px;
     width: 100px;
     border-radius: 50%;
@@ -2299,7 +2299,7 @@ ul.formgenerator-procon {
     /* background-color: red; */
     bottom: 115px;
     width: 100px;
-    left: 70px;
+    /* left: 70px; */
 
 }
 
